@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شحنة - اطلب عربية نقل</title>
+<meta name="claude:search" content="منصة شحنة لحجز عربيات نقل البضائع زي أوبر: التاجر يختار التحميل والتسليم ونقط إضافية ونوع العربية والمعاد ويشوف السعر وعروض السواقين، والتحصيل بالتحويل مع تأكيد التاجر وكود تسليم. السواق يسجل ويتوثق ويقبل أو يعرض سعر. لوحة تحكم فيها الطلبات والسواقين والعمولات وحسابات التجار والتسعير.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, confident, Egyptian street-logistics
+   IDEA: a cargo waybill — orange tarp, stamped order slips
+   PICTURE: the booking tool itself, live quote slip beside it
+   COLOUR+TYPE: white, tarp orange #ff6a1a, deep teal support, ink; Readex Pro
+   LAYOUT: brand bar, tabs, two-column tool collapsing to one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101315);--card:light-dark(#f6f4f1,#1a1e21);--ink:light-dark(#15181c,#eef0f1);--mut:light-dark(#5d646c,#9aa3ab);--line:light-dark(#e3dfd9,#2b3136);--or:#ff6a1a;--orD:light-dark(#d9530b,#ff8a47);--tl:light-dark(#0f6b63,#35b3a6);--ok:light-dark(#1d7a3a,#5cc77d);--bad:light-dark(#b42318,#ff7b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--or);flex:none}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--or) 50%,transparent);outline-offset:1px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.btn{border:0;border-radius:10px;padding:11px 18px;min-height:46px;background:var(--or);color:#fff;font-weight:700;cursor:pointer}
+.btn.g{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.btn.t{background:var(--tl)}.btn.r{background:var(--bad)}.btn.s{min-height:38px;padding:6px 12px;font-size:14px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}.wrap{max-width:1180px;margin:0 auto}
+.muted{color:var(--mut);font-size:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--mut);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--or);color:#fff;padding:14px max(4vw,14px) 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}.brand b{font-size:30px;font-weight:700}
+.brand small{display:block;font-size:13px;opacity:.9}
+.tabs{display:flex;gap:4px;width:100%;overflow-x:auto;margin-top:6px}
+.tabs button{flex:none;border:0;background:transparent;color:#fff;padding:12px clamp(9px,2.5vw,16px);font-size:clamp(14px,3.6vw,16px);border-radius:12px 12px 0 0;font-weight:600;cursor:pointer;min-height:46px;opacity:.85}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+#mode{font-size:13px;background:rgba(0,0,0,.18);padding:4px 10px;border-radius:99px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <svg width="58" height="40" viewBox="0 0 58 40" aria-hidden="true"><rect x="2" y="6" width="32" height="22" rx="3" fill="#fff"/><path d="M34 12h11l8 9v7H34z" fill="#ffe2d1"/><path d="M38 14h6l5 6H38z" fill="#ff6a1a" opacity=".55"/><circle cx="13" cy="31" r="5" fill="#15181c"/><circle cx="13" cy="31" r="2" fill="#fff"/><circle cx="44" cy="31" r="5" fill="#15181c"/><circle cx="44" cy="31" r="2" fill="#fff"/><path d="M6 12h22M6 17h16" stroke="#ff6a1a" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div><b>شحنة</b><small>عربيتك لنقل البضاعة في دقيقة</small></div>
+  </div>
+  <span id="mode">جاري التحميل…</span>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-t="order" aria-selected="true">اطلب عربية</button>
+    <button role="tab" data-t="track" aria-selected="false">طلباتي (التاجر)</button>
+    <button role="tab" data-t="driver" aria-selected="false">السواقين</button>
+    <button role="tab" data-t="admin" aria-selected="false">لوحة التحكم</button>
+  </nav>
+</div></header>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.f .w{grid-column:1/-1}
+@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}}
+.sec{grid-column:1/-1;font-weight:700;font-size:15px;padding-top:8px;border-top:1px dashed var(--line);margin-top:4px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.veh{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);cursor:pointer;text-align:start;min-height:46px}
+.veh[aria-pressed=true]{border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,var(--bg))}
+.veh b{display:block}.veh span{font-size:13px;color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;cursor:pointer}
+.hint{font-size:13px;margin-top:3px}
+.slip{background:var(--card);border-radius:16px;padding:20px;border-top:6px dashed var(--or);position:sticky;top:12px}
+@media(max-width:860px){.slip{position:static}}
+.big{font-size:clamp(36px,7vw,50px);font-weight:700;line-height:1;color:var(--orD)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.cmp{display:grid;gap:6px;margin-top:10px}.cmp button{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px}
+.cmp button.on{border-color:var(--or);font-weight:700}
+.near{padding:0;margin:8px 0 0}.near li{padding:6px 0;border-bottom:1px solid var(--line);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.done{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border:1.5px solid var(--ok);border-radius:12px;padding:14px;margin-top:14px}
+.card{background:var(--card);border-radius:14px;padding:16px}
+.warn{background:color-mix(in srgb,#d97706 14%,var(--bg));border-inline-start:4px solid #d97706;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:15px;width:100%}
+.okb{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-inline-start:4px solid var(--ok);border-radius:8px;padding:10px 12px;margin-top:8px;font-weight:600;width:100%}
+.shot{max-width:220px;width:100%;border-radius:10px;display:block;margin-top:6px;border:1px solid var(--line)}
+label.btn{display:inline-flex;align-items:center;margin:0;color:#fff;font-size:14px}
+.dl{display:grid;gap:10px;margin-top:10px}.oc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}.oc .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.otp{font-size:26px;font-weight:700;letter-spacing:6px;color:var(--orD)}
+.stars button{border:0;background:none;font-size:26px;cursor:pointer;color:#d1a200;min-height:40px;padding:0 3px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px}.kpi{background:var(--card);border-radius:12px;padding:14px}.kpi b{display:block;font-size:clamp(22px,4vw,30px);line-height:1.1}
+details summary{cursor:pointer;color:var(--tl);font-size:13px}
+</style>
+<main>
+<section id="t-order" class="band"><div class="wrap">
+  <h1 style="font-size:clamp(26px,4vw,40px)">اطلب عربية نقل واعرف سعرها قبل ما تحجز</h1>
+  <p class="muted" style="margin:6px 0 18px">اختار التحميل منين والتسليم فين ونوع العربية والمعاد، والسعر المقترح هيظهرلك على طول. السواقين ممكن كمان يبعتولك عروض أسعار.</p>
+  <div class="grid2">
+    <form id="of" class="f" autocomplete="on">
+      <div><label for="o-from">مكان التحميل</label><select id="o-from"></select></div>
+      <div><label for="o-to">مكان التسليم</label><select id="o-to"></select></div>
+      <div><label for="o-fl">لوكيشن التحميل بالظبط (اختياري)</label><input id="o-fl" placeholder="لينك أو إحداثيات من خرايط جوجل"><div class="hint muted" id="h-fl"></div></div>
+      <div><label for="o-tl">لوكيشن التسليم بالظبط (اختياري)</label><input id="o-tl" placeholder="لينك أو إحداثيات من خرايط جوجل"><div class="hint muted" id="h-tl"></div></div>
+      <div><label for="o-s1">نقطة تسليم إضافية 1</label><select id="o-s1"></select></div>
+      <div><label for="o-s2">نقطة تسليم إضافية 2</label><select id="o-s2"></select></div>
+      <div class="w"><label>نوع العربية</label><div class="vgrid" id="vbtns"></div></div>
+      <div><label for="o-date">اليوم</label><input type="date" id="o-date" required></div>
+      <div><label for="o-time">الساعة</label><select id="o-time"></select></div>
+      <div><label for="o-help">عمال تحميل</label><select id="o-help"><option value="0">من غير عمال</option><option value="1">عامل واحد</option><option value="2">2 عمال</option><option value="3">3 عمال</option></select></div>
+      <div><label for="o-rep">تكرار الحجز</label><select id="o-rep"><option value="1">مرة واحدة</option><option value="w4">كل أسبوع لمدة 4 أسابيع</option><option value="d6">كل يوم لمدة 6 أيام</option></select></div>
+      <label class="chk w"><input type="checkbox" id="o-flex"><span>معادي مرن خلال اليوم <b id="flexL"></b><br><span class="muted">بنوصّلك بسواق راجع فاضي من نفس الاتجاه، فالسعر بيقل</span></span></label>
+      <div><label for="o-wt">الوزن التقريبي (كجم)</label><input type="number" id="o-wt" min="0" inputmode="numeric" placeholder="مثلاً 400"></div>
+      <div><label for="o-desc">وصف البضاعة</label><input id="o-desc" placeholder="مثلاً 30 كرتونة مكملات"></div>
+      <div class="sec">المستلم والتحصيل</div>
+      <div><label for="o-rname">اسم المستلم</label><input id="o-rname" placeholder="مثلاً صيدلية النور"></div>
+      <div><label for="o-rphone">موبايل المستلم</label><input id="o-rphone" type="tel" inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx"></div>
+      <div><label for="o-cod">مبلغ التحصيل من المستلم (ج)</label><input id="o-cod" type="number" min="0" inputmode="numeric" placeholder="0 لو مفيش تحصيل"></div>
+      <div><label for="o-wallet">InstaPay أو رقم محفظتك</label><input id="o-wallet" placeholder="name@instapay أو 01xxxxxxxxx"></div>
+      <div class="w muted" style="margin-top:-4px">الفلوس بتتحوّل من المستلم ليك مباشرة. السواق مش بيمسك كاش، ومش بينزّل البضاعة غير لما إنت تأكد إن الفلوس وصلتك، وكمان مش بيقفل الطلب غير بكود التسليم اللي مع المستلم.</div>
+      <div class="sec">بياناتك</div>
+      <div><label for="o-name">اسمك (صاحب الشحنة)</label><input id="o-name" required></div>
+      <div><label for="o-phone">موبايلك</label><input id="o-phone" type="tel" inputmode="tel" required pattern="01[0-9]{9}" placeholder="01xxxxxxxxx"></div>
+      <div class="w"><label for="o-pin">رقم سري من 4 أرقام (هتدخل بيه على طلباتك وتأكد الفلوس)</label><input id="o-pin" type="password" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4" placeholder="••••"></div>
+      <div class="w"><button class="btn" style="width:100%">احجز العربية</button><div id="o-done"></div></div>
+    </form>
+    <aside class="slip" aria-live="polite">
+      <div class="muted">السعر المقترح</div>
+      <div class="big num" id="q-total">—</div>
+      <div class="muted" id="q-sub" style="margin-bottom:10px"></div>
+      <div id="q-rows"></div>
+      <h3 style="font-size:16px;margin-top:16px">نفس المشوار بكل أنواع العربيات</h3>
+      <div class="cmp" id="q-cmp"></div>
+      <h3 style="font-size:16px;margin-top:16px">عربيات متاحة قريب منك</h3>
+      <ul class="near" id="q-near"></ul>
+    </aside>
+  </div>
+</div></section>
+
+<section id="t-track" class="band" hidden><div class="wrap">
+  <h1 style="font-size:clamp(24px,4vw,36px)">طلباتي</h1>
+  <p class="muted" style="margin:6px 0 14px">ادخل بموبايلك والرقم السري اللي حطيته وإنت بتحجز.</p>
+  <form id="tf" class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+    <div style="flex:1 1 200px"><label for="t-phone">موبايلك</label><input id="t-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+    <div style="flex:0 1 140px"><label for="t-pin">الرقم السري</label><input id="t-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+    <button class="btn t">دخول</button>
+  </form>
+  <div id="t-list" style="margin-top:12px"></div>
+</div></section>
+
+<section id="t-driver" class="band" hidden><div class="wrap" id="drv"></div></section>
+<section id="t-admin" class="band" hidden><div class="wrap" id="adm"></div></section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const AREAS=[["مدينة نصر",30.056,31.330],["النزهة الجديدة",30.118,31.345],["مصر الجديدة",30.091,31.322],["التجمع الخامس",30.008,31.428],["الشروق",30.142,31.627],["العبور",30.229,31.476],["العاشر من رمضان",30.296,31.748],["عين شمس",30.131,31.328],["المطرية",30.121,31.313],["شبرا",30.110,31.245],["وسط البلد",30.044,31.236],["المقطم",30.010,31.300],["المعادي",29.960,31.257],["حلوان",29.850,31.334],["الدقي",30.038,31.211],["المهندسين",30.058,31.200],["فيصل",30.010,31.180],["الهرم",29.989,31.150],["الشيخ زايد",30.040,30.983],["6 أكتوبر",29.938,30.927]];
+const VEH=[{k:"van",n:"سوزوكي فان",c:"حتى 600 كجم"},{k:"quarter",n:"ربع نقل",c:"حتى 1.5 طن"},{k:"half",n:"نص نقل",c:"حتى 4 طن"},{k:"jumbo",n:"جامبو",c:"حتى 8 طن"}];
+const DEF={van:{base:250,km:8},quarter:{base:350,km:10},half:{base:600,km:14},jumbo:{base:1000,km:20},helper:200,night:15,commission:15,codCap:3000,stopFee:60,cancelFee:50,flexDisc:15,debtCap:500};
+const ST={new:["مستني سواق","#ff6a1a"],accepted:["السواق قبل","#0f6b63"],onway:["اتحمّلت وفي الطريق","#2563eb"],arrived:["السواق وصل للمستلم","#7c3aed"],paycheck:["مستني تأكيدك للفلوس","#b45309"],payok:["الفلوس اتأكدت","#0f6b63"],done:["اتسلم","#1d7a3a"],cancel:["ملغي","#8a8f96"]};
+const ACTIVE=["accepted","onway","arrived","paycheck","payok"];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n||0).toLocaleString("ar-EG")+" ج";
+const vName=k=>(VEH.find(v=>v.k===k)||{}).n||k;
+const aPt=n=>{const a=AREAS.find(x=>x[0]===n);return a?[a[1],a[2]]:null};
+function dist(a,b){if(!a||!b)return 0;const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dg=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))*1.35}
+function coords(s){s=(s||"").trim();if(!s)return null;const m=s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||s.match(/^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);if(!m)return null;const a=+m[1],b=+m[2];return(a>21&&a<32&&b>24&&b<37)?[a,b]:null}
+const hashPin=s=>{let h=5381;for(const c of String(s)+"shohna")h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+const img=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||"")?`<img class="shot" src="${u}" alt="">`:"";
+const localDate=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let S={orders:[],drivers:[],pricing:null},db=null;
+function P(){const p=S.pricing||{},o={};for(const k in DEF)o[k]=typeof DEF[k]==="object"?{...DEF[k],...(p[k]||{})}:(p[k]??DEF[k]);return o}
+function quote(q){const p=P(),v=p[q.veh],pts=[q.fp,...q.sp,q.tp];let d=0;for(let i=1;i<pts.length;i++)d+=dist(pts[i-1],pts[i]);d=Math.max(3,d);
+ const full=v.base+v.km*d,disc=q.flex?full*p.flexDisc/100:0,trip=full-disc,st=q.sp.length*p.stopFee,h=q.helpers*p.helper,hr=+String(q.time||"12").slice(0,2),night=(hr>=22||hr<7)?trip*p.night/100:0;
+ return{d,full,disc,st,h,night,total:Math.round((trip+st+h+night)/5)*5}}
+const split=t=>{const c=P().commission;return{driverPay:Math.round(t*(1-c/100)),fee:Math.round(t*c/100)}};
+const LS="shohna-v2";
+function lsRead(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
+function lsWrite(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){toast("الذاكرة امتلت، امسح طلبات قديمة")}}
+function loadLocal(){const o=lsRead();S.orders=Object.values(o.orders||{});S.drivers=Object.values(o.drivers||{});S.pricing=o.pricing||null;renderAll()}
+async function put(col,id,obj){if(db){try{if(col==="settings")await db.doc("settings/"+id).set(obj);else await db.collection(col).doc(id).set(obj)}catch(e){toast("ماقدرناش نحفظ، جرب تاني")}}else{const o=lsRead();if(col==="settings")o.pricing=obj;else{o[col]=o[col]||{};o[col][id]=obj}lsWrite(o);loadLocal()}}
+function toast(m){$("#mode").textContent=m}
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const pill=s=>`<span class="pill" style="background:${ST[s][1]}22;color:${ST[s][1]}">${ST[s][0]}</span>`;
+const dStats=id=>{const L=S.orders.filter(o=>o.driverId===id&&o.status==="done"),R=L.filter(o=>o.rateDriver),D=S.drivers.find(d=>d.id===id)||{};return{trips:L.length,earn:L.reduce((s,o)=>s+(o.driverPay||0),0),rate:R.length?R.reduce((s,o)=>s+o.rateDriver,0)/R.length:0,debt:Math.max(0,L.reduce((s,o)=>s+(o.fee||0),0)-(D.paid||0))}};
+const stars=r=>r?`<span style="color:#d1a200">★</span> ${r.toFixed(1)}`:`<span class="muted">جديد</span>`;
+const route=o=>`${esc(o.from)}${(o.stops||[]).map(s=>" ← "+esc(s)).join("")} ← ${esc(o.to)}`;
+
+/* ---------- customer ---------- */
+const opts=AREAS.map(a=>`<option>${a[0]}</option>`).join("");
+$("#o-from").innerHTML=opts;$("#o-to").innerHTML=opts;$("#o-to").value="6 أكتوبر";
+$("#o-s1").innerHTML=$("#o-s2").innerHTML=`<option value="">— مفيش</option>`+opts;
+let veh="quarter";
+function vb(){$("#vbtns").innerHTML=VEH.map(v=>`<button type="button" class="veh" data-v="${v.k}" aria-pressed="${v.k===veh}"><b>${v.n}</b><span>${v.c}</span></button>`).join("")}
+vb();
+$("#vbtns").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){veh=b.dataset.v;vb();renderQuote()}});
+$("#o-time").innerHTML=Array.from({length:24},(_,i)=>{const h=String(i).padStart(2,"0")+":00";return`<option value="${h}">${h}</option>`}).join("");$("#o-time").value="10:00";
+{const t=new Date();$("#o-date").min=localDate(t);t.setDate(t.getDate()+1);$("#o-date").value=localDate(t)}
+function locHint(inp,h){const v=$(inp).value.trim(),c=coords(v);$(h).textContent=!v?"":c?"✓ اتحدد المكان بالظبط":/goo\.gl|maps\.app/.test(v)?"اللينك المختصر مش بيتقري هنا. افتحه في الخرايط واضغط مطوّل على المكان وانسخ الإحداثيات":"مش قادر أقرا المكان، هنستخدم المنطقة"}
+function readQ(){return{fp:coords($("#o-fl").value)||aPt($("#o-from").value),tp:coords($("#o-tl").value)||aPt($("#o-to").value),sp:[$("#o-s1").value,$("#o-s2").value].filter(Boolean).map(aPt),veh,helpers:+$("#o-help").value,time:$("#o-time").value,flex:$("#o-flex").checked}}
+$("#of").addEventListener("input",renderQuote);$("#of").addEventListener("change",renderQuote);
+function renderQuote(){locHint("#o-fl","#h-fl");locHint("#o-tl","#h-tl");$("#flexL").textContent=`(خصم ${P().flexDisc}%)`;
+ const Q=readQ(),q=quote(Q),f=$("#o-from").value,t=$("#o-to").value,cod=+$("#o-cod").value||0;
+ $("#q-total").textContent=fmt(q.total);$("#q-sub").textContent=`${vName(veh)} · حوالي ${Math.round(q.d)} كم${Q.sp.length?` · ${Q.sp.length} نقط إضافية`:""}`;
+ const r=(a,b)=>`<div class="row"><span>${a}</span><span class="num">${b}</span></div>`;
+ $("#q-rows").innerHTML=r("المشوار",fmt(q.full))+(q.disc?r("خصم المعاد المرن","- "+fmt(q.disc)):"")+(q.st?r("نقط تسليم إضافية",fmt(q.st)):"")+(q.h?r(`عمال تحميل (${Q.helpers})`,fmt(q.h)):"")+(q.night?r("زيادة بالليل",fmt(q.night)):"")+(cod>0?r("تحصيل من المستلم ليك (مش من الأجرة)",fmt(cod)):"");
+ $("#q-cmp").innerHTML=VEH.map(v=>`<button type="button" data-v="${v.k}" class="${v.k===veh?"on":""}"><span>${v.n}</span><span class="num">${fmt(quote({...Q,veh:v.k}).total)}</span></button>`).join("");
+ const near=S.drivers.filter(d=>d.available&&d.verified==="ok"&&d.vehicle===veh).map(d=>({d,k:dist(aPt(d.area),Q.fp),s:dStats(d.id)})).sort((a,b)=>a.k-b.k).slice(0,4);
+ $("#q-near").innerHTML=near.length?near.map(x=>`<li><span>${esc(vName(x.d.vehicle))} · ${esc(x.d.area)} · ${stars(x.s.rate)}</span><span class="muted num">${x.k<2?"جنبك":"~"+Math.round(x.k)+" كم"}</span></li>`).join(""):`<li class="muted">مفيش ${esc(vName(veh))} متاحة دلوقتي، الطلب هيتعرض على السواقين أول ما يتاحوا.</li>`}
+$("#q-cmp").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){veh=b.dataset.v;vb();renderQuote()}});
+$("#of").addEventListener("submit",async e=>{e.preventDefault();const out=$("#o-done"),bad=m=>out.innerHTML=`<p style="color:var(--bad)">${m}</p>`;
+ const f=$("#o-from").value,t=$("#o-to").value,Q=readQ();if(f===t&&!coords($("#o-fl").value)&&!coords($("#o-tl").value))return bad("مكان التحميل والتسليم لازم يكونوا مختلفين.");
+ const cod=Math.max(0,+$("#o-cod").value||0),wallet=$("#o-wallet").value.trim();if(cod>0&&!wallet)return bad("اكتب InstaPay أو رقم محفظتك عشان المستلم يحوّل عليه.");
+ const q=quote(Q),rep=$("#o-rep").value,n=rep==="w4"?4:rep==="d6"?6:1,step=rep==="w4"?7:1,grp=n>1?"G-"+Date.now().toString(36).toUpperCase().slice(-5):"";
+ const base={from:f,to:t,stops:[$("#o-s1").value,$("#o-s2").value].filter(Boolean),fl:$("#o-fl").value.trim(),tl:$("#o-tl").value.trim(),vehicle:veh,helpers:Q.helpers,time:Q.time,flex:Q.flex,weight:$("#o-wt").value,desc:$("#o-desc").value.trim(),recName:$("#o-rname").value.trim(),recPhone:$("#o-rphone").value.trim(),cod,wallet,name:$("#o-name").value.trim(),phone:$("#o-phone").value.trim(),pinH:hashPin($("#o-pin").value),km:Math.round(q.d),price:q.total,...split(q.total),status:"new",driverId:"",offers:{},group:grp};
+ const ids=[];const d0=new Date($("#o-date").value+"T12:00");
+ for(let i=0;i<n;i++){const d=new Date(d0);d.setDate(d.getDate()+i*step);const id="SH-"+(Date.now()+i).toString(36).toUpperCase().slice(-6);ids.push(id);await put("orders",id,{...base,id,date:localDate(d),otp:String(1000+Math.floor(Math.random()*9000)),created:Date.now()})}
+ $("#t-phone").value=base.phone;$("#t-pin").value=$("#o-pin").value;merch={phone:base.phone,pinH:base.pinH};renderTrack();
+ out.innerHTML=`<div class="done"><b>تم الحجز ✓ ${n>1?`${n} طلبات (${esc(ids[0])} …)`:"رقم الطلب "+esc(ids[0])}</b><div class="muted">${esc(vName(veh))} · السعر ${fmt(q.total)} للمشوار. تابع عروض السواقين وكود التسليم من <a href="#track">طلباتي</a>.</div></div>`});
+
+/* ---------- merchant ---------- */
+let merch=null,pendCancel="";
+$("#tf").addEventListener("submit",e=>{e.preventDefault();merch={phone:$("#t-phone").value.trim(),pinH:hashPin($("#t-pin").value)};renderTrack()});
+function renderTrack(){const el=$("#t-list");if(!merch){el.innerHTML="";return}
+ const L=S.orders.filter(o=>o.phone===merch.phone&&o.pinH===merch.pinH).sort((a,b)=>(a.status==="done"||a.status==="cancel")-(b.status==="done"||b.status==="cancel")||a.date.localeCompare(b.date));
+ if(!L.length){el.innerHTML=`<p class="muted">مفيش طلبات بالموبايل والرقم السري دول.</p>`;return}
+ el.innerHTML=`<div class="dl">${L.map(mCard).join("")}</div>`}
+function mCard(o){const d=S.drivers.find(x=>x.id===o.driverId),ds=d?dStats(d.id):null,id=esc(o.id),P_=P();let x="";
+ if(o.status==="new"){const offs=Object.entries(o.offers||{}).map(([k,v])=>({d:S.drivers.find(z=>z.id===k),v})).filter(z=>z.d);
+  x+=offs.length?`<div style="margin-top:8px"><b>عروض السواقين</b>${offs.map(z=>{const s=dStats(z.d.id);return`<div class="row" style="align-items:center"><span>${esc(z.d.name)} · ${stars(s.rate)} · ${s.trips} رحلة · ${esc(z.d.area)}</span><span class="acts" style="margin:0"><b class="num">${fmt(z.v.price)}</b><button class="btn t s" data-pick="${id}" data-d="${esc(z.d.id)}">اختار</button></span></div>`}).join("")}</div>`:`<div class="muted" style="margin-top:6px">مستنيين سواق يقبل بسعرك أو يبعت عرض.</div>`;
+  x+=`<div class="acts"><button class="btn g s" data-cancel="${id}">${pendCancel===o.id?"اضغط تاني للتأكيد":"إلغاء الطلب (مجاني)"}</button></div>`}
+ if(d&&o.status!=="cancel")x+=`<div style="margin-top:6px">السواق: <b>${esc(d.name)}</b> · ${stars(ds.rate)} · ${esc(d.phone)} · لوحة ${esc(d.plate)}</div>`;
+ if(o.status==="accepted")x+=`<div class="acts"><button class="btn g s" data-cancel="${id}">${pendCancel===o.id?"اضغط تاني للتأكيد":`إلغاء (عليه ${fmt(P_.cancelFee)} للسواق)`}</button></div>`;
+ if(o.cancelFee)x+=`<div class="muted">رسوم إلغاء مستحقة للسواق: ${fmt(o.cancelFee)}</div>`;
+ if(o.loadPhoto)x+=`<div class="muted" style="margin-top:6px">صورة البضاعة وقت التحميل</div>${img(o.loadPhoto)}`;
+ if(ACTIVE.includes(o.status)||o.status==="new")x+=`<div class="warn">كود التسليم: <span class="otp num">${esc(o.otp)}</span><br>ابعته <b>للمستلم بس</b>. السواق مش هيقدر يقفل الطلب غير لما ياخده منه بعد التسليم.</div>`;
+ if(o.status==="paycheck")x+=`<div class="warn">السواق رفع سكرين التحويل. <b>افتح InstaPay أو المحفظة بنفسك واتأكد إن ${fmt(o.cod)} وصلوك فعلاً</b>، لأن السكرين ممكن يتزور.</div>${img(o.payShot)}<div class="acts"><button class="btn t s" data-pay="ok" data-id="${id}">الفلوس وصلتني، نزّل البضاعة</button><button class="btn g s" data-pay="no" data-id="${id}">الفلوس موصلتش</button></div>`;
+ if(o.status==="payok")x+=`<div class="okb">أكدت الفلوس ✓ السواق بينزّل البضاعة</div>`;
+ if(o.status==="done"&&d)x+=o.rateDriver?`<div class="muted">قيّمت السواق ${"★".repeat(o.rateDriver)}</div>`:`<div class="stars" style="margin-top:6px">قيّم السواق: ${[1,2,3,4,5].map(n=>`<button data-rd="${id}" data-n="${n}" aria-label="${n}">★</button>`).join("")}</div>`;
+ return`<div class="oc"><div class="h"><b>${id} · ${route(o)}</b>${pill(o.status)}</div><div class="muted">${esc(vName(o.vehicle))} · ${esc(o.date)} ${o.flex?"(مرن)":esc(o.time)} · <span class="num">${fmt(o.price)}</span>${o.cod?` · تحصيل ${fmt(o.cod)}`:""}${o.group?` · حجز متكرر`:""}</div>${x}</div>`}
+$("#t-list").addEventListener("click",e=>{const g=s=>e.target.closest(s),find=id=>S.orders.find(o=>o.id===id);let b;
+ if(b=g("[data-pay]")){const o=find(b.dataset.id);if(o&&o.status==="paycheck")put("orders",o.id,b.dataset.pay==="ok"?{...o,status:"payok",payConfirmed:Date.now()}:{...o,status:"arrived",payShot:"",payRejected:true})}
+ else if(b=g("[data-pick]")){const o=find(b.dataset.pick),off=o&&(o.offers||{})[b.dataset.d];if(o&&off&&o.status==="new")put("orders",o.id,{...o,status:"accepted",driverId:b.dataset.d,price:off.price,...split(off.price),accepted:Date.now()})}
+ else if(b=g("[data-cancel]")){const o=find(b.dataset.cancel);if(!o)return;if(pendCancel!==o.id){pendCancel=o.id;renderTrack();return}pendCancel="";
+  if(o.status==="new")put("orders",o.id,{...o,status:"cancel"});else if(o.status==="accepted")put("orders",o.id,{...o,status:"cancel",cancelFee:P().cancelFee})}
+ else if(b=g("[data-rd]")){const o=find(b.dataset.rd);if(o)put("orders",o.id,{...o,rateDriver:+b.dataset.n})}});
+
+/* ---------- driver ---------- */
+const me=()=>ls("shohna-me");
+let regPh={};
+function renderDriver(){const D=S.drivers.find(d=>d.id===me()),el=$("#drv");
+ if(!D){el.innerHTML=`<h1 style="font-size:clamp(24px,4vw,36px)">سجّل عربيتك واستقبل طلبات نقل</h1><p class="muted" style="margin:6px 0 16px">بعد ما الإدارة تراجع الرخصة وصور العربية، هتبدأ تشوف الطلبات اللي تناسبك.</p>
+ <div class="grid2"><form id="df" class="f card"><div><label for="d-name">الاسم</label><input id="d-name" required></div><div><label for="d-phone">الموبايل</label><input id="d-phone" type="tel" required pattern="01[0-9]{9}" placeholder="01xxxxxxxxx"></div><div><label for="d-veh">نوع العربية</label><select id="d-veh">${VEH.map(v=>`<option value="${v.k}">${v.n}</option>`).join("")}</select></div><div><label for="d-plate">رقم اللوحة</label><input id="d-plate" required placeholder="أ ب ج 1234"></div><div class="w"><label for="d-area">إنت فين دلوقتي؟</label><select id="d-area">${opts}</select></div>
+ <div><label>صورة الرخصة</label><label class="btn g s" style="color:var(--ink)">${regPh.lic?"✓ اتصورت":"ارفع الصورة"}<input type="file" accept="image/*" hidden data-reg="lic"></label></div><div><label>صورة العربية</label><label class="btn g s" style="color:var(--ink)">${regPh.car?"✓ اتصورت":"ارفع الصورة"}<input type="file" accept="image/*" hidden data-reg="car"></label></div>
+ <div class="w"><button class="btn" style="width:100%">ابعت طلب التسجيل</button><div id="d-err"></div></div></form>
+ <div class="card"><h3 style="font-size:17px">مسجل قبل كده؟</h3><label for="d-pick" style="margin-top:8px">اختار اسمك</label><select id="d-pick"><option value="">—</option>${S.drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.phone)}</option>`).join("")}</select></div></div>`;
+ $("#df").addEventListener("submit",async e=>{e.preventDefault();if(!regPh.lic||!regPh.car){$("#d-err").innerHTML=`<p style="color:var(--bad)">لازم ترفع صورة الرخصة وصورة العربية.</p>`;return}const id="DR-"+Date.now().toString(36).toUpperCase().slice(-6);const d={id,name:$("#d-name").value.trim(),phone:$("#d-phone").value.trim(),vehicle:$("#d-veh").value,plate:$("#d-plate").value.trim(),area:$("#d-area").value,available:true,verified:"pending",licPhoto:regPh.lic,carPhoto:regPh.car,paid:0,joined:Date.now()};regPh={};ls("shohna-me",id);await put("drivers",id,d);renderDriver()});
+ $("#d-pick").addEventListener("change",e=>{if(e.target.value){ls("shohna-me",e.target.value);renderDriver()}});return}
+ const out=`<button class="btn g s" id="d-out">خروج</button>`;
+ if(D.verified!=="ok"){el.innerHTML=`<div class="card"><h2 style="font-size:22px">${esc(D.name)}</h2><div class="${D.verified==="blocked"?"warn":"okb"}">${D.verified==="blocked"?"حسابك موقوف. كلّم إدارة شحنة.":"طلبك وصل ✓ حسابك تحت المراجعة، وهتبدأ تشوف الطلبات أول ما الإدارة توافق."}</div><div class="acts">${out}</div></div>`;$("#d-out").onclick=()=>{ls("shohna-me",null);renderDriver()};return}
+ const s=dStats(D.id),p=P(),locked=s.debt>p.debtCap,dPt=aPt(D.area);
+ const avail=S.orders.filter(o=>o.status==="new"&&o.vehicle===D.vehicle).map(o=>{const fp=coords(o.fl)||aPt(o.from);const myLast=S.orders.find(z=>z.driverId===D.id&&ACTIVE.includes(z.status));const back=myLast?dist(aPt(myLast.to),fp)<12:false;return{o,k:dist(dPt,fp),back}}).sort((a,b)=>b.back-a.back||a.k-b.k);
+ const mine=S.orders.filter(o=>o.driverId===D.id&&ACTIVE.includes(o.status));
+ const rateM=S.orders.filter(o=>o.driverId===D.id&&o.status==="done"&&!o.rateMerchant).slice(0,3);
+ el.innerHTML=`<div class="card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div style="margin-inline-end:auto"><h2 style="font-size:22px">${esc(D.name)}</h2><div class="muted">${esc(vName(D.vehicle))} · لوحة ${esc(D.plate)} · ${stars(s.rate)} · ${s.trips} رحلة · أرباحك <span class="num">${fmt(s.earn)}</span></div><div class="muted">عمولة شحنة المستحقة عليك: <b class="num" style="color:${locked?"var(--bad)":"inherit"}">${fmt(s.debt)}</b> (الحد ${fmt(p.debtCap)})</div></div>
+ <div style="min-width:180px"><label for="d-loc">مكانك دلوقتي</label><select id="d-loc">${AREAS.map(a=>`<option ${a[0]===D.area?"selected":""}>${a[0]}</option>`).join("")}</select></div>
+ <button class="btn ${D.available?"t":"g"}" id="d-av">${D.available?"● متاح للشغل":"○ مش متاح"}</button>${out}</div>
+ ${locked?`<div class="warn">العمولة المستحقة عليك عدّت ${fmt(p.debtCap)}. حوّلها لشحنة عشان تقدر تقبل طلبات جديدة.</div>`:""}
+ <h3 style="font-size:18px;margin-top:22px">رحلاتي الحالية</h3><div class="dl">${mine.length?mine.map(o=>oCard(o,dActs(o),true)).join(""):`<p class="muted">مفيش رحلات شغالة.</p>`}</div>
+ <h3 style="font-size:18px;margin-top:22px">طلبات متاحة لـ ${esc(vName(D.vehicle))}</h3><div class="dl">${locked?`<p class="muted">الطلبات مقفولة لحد ما تسدد العمولة.</p>`:avail.length?avail.map(x=>oCard(x.o,availActs(x,s),false,x.back)).join(""):`<p class="muted">مفيش طلبات جديدة دلوقتي.</p>`}</div>
+ ${rateM.length?`<h3 style="font-size:18px;margin-top:22px">قيّم التجار</h3><div class="dl">${rateM.map(o=>`<div class="oc"><b>${esc(o.name)}</b> · ${route(o)}<div class="stars">${[1,2,3,4,5].map(n=>`<button data-rm="${esc(o.id)}" data-n="${n}" aria-label="${n}">★</button>`).join("")}</div></div>`).join("")}</div>`:""}`;
+ $("#d-av").onclick=()=>put("drivers",D.id,{...D,available:!D.available});
+ $("#d-loc").onchange=e=>put("drivers",D.id,{...D,area:e.target.value});
+ $("#d-out").onclick=()=>{ls("shohna-me",null);renderDriver()}}
+function availActs(x,s){const o=x.o,id=esc(o.id),p=P();if(o.cod>p.codCap&&s.trips<10)return`<span class="muted">التحصيل في الطلب ده أكبر من ${fmt(p.codCap)}، ومحتاج تكمّل 10 رحلات الأول (عملت ${s.trips})</span>`;
+ const mine=(o.offers||{})[me()];return`<button class="btn s" data-acc="${id}">اقبل بـ ${fmt(o.price)}</button><input type="number" min="0" inputmode="numeric" id="of-${id}" placeholder="سعرك" style="width:110px;min-height:38px;padding:6px 10px"><button class="btn g s" data-offer="${id}">اعرض سعري</button>${mine?`<span class="muted">عرضك ${fmt(mine.price)} اتبعت</span>`:""}<span class="muted">على بعد ~${Math.round(x.k)} كم</span>`}
+function dActs(o){const id=esc(o.id),tp=`<div class="muted" style="width:100%">رقم التاجر: <b class="num">${esc(o.phone)}</b>${o.recPhone?` · المستلم: <b class="num">${esc(o.recPhone)}</b>`:""}</div>`,otpIn=`<input id="otp-${id}" inputmode="numeric" maxlength="4" placeholder="كود التسليم" style="width:130px;min-height:38px;padding:6px 10px"><button class="btn s" data-fin="${id}">تم التسليم</button><span class="muted">خد الكود من المستلم بعد ما ينزّل البضاعة</span>`;
+ if(o.status==="accepted")return`<label class="btn t s">حمّلت البضاعة؟ صوّرها الأول<input type="file" accept="image/*" hidden data-up="load" data-id="${id}"></label><span class="muted">الصورة بتحمي التاجر وبتحميك</span>${tp}`;
+ if(o.status==="onway")return`<button class="btn t s" data-st="arrived" data-id="${id}">وصلت للمستلم${(o.stops||[]).length?" (آخر نقطة)":""}</button>${tp}`;
+ if(o.status==="arrived"&&o.cod>0)return`<div class="warn"><b>متنزلش البضاعة.</b> اطلب من المستلم يحوّل <b class="num">${fmt(o.cod)}</b> على <b>${esc(o.wallet)}</b> (InstaPay أو محفظة)، وبعدين ارفع سكرين التحويل. الكاش ممنوع.</div>${o.payRejected?`<div style="color:var(--bad);width:100%">التاجر قال الفلوس موصلتش. اتأكد مع المستلم واتصل بالتاجر.</div>`:""}<label class="btn s">ارفع سكرين التحويل<input type="file" accept="image/*" hidden data-up="pay" data-id="${id}"></label>${tp}`;
+ if(o.status==="arrived")return otpIn+tp;
+ if(o.status==="paycheck")return`<div class="warn">السكرين اتبعت. <b>متنزلش البضاعة</b> غير لما التاجر يأكد إن الفلوس وصلته. اتصل بيه لو اتأخر.</div>${tp}`;
+ if(o.status==="payok")return`<div class="okb">التاجر أكد استلام الفلوس ✓ نزّل البضاعة دلوقتي</div>${otpIn}`;return""}
+function oCard(o,acts,showCust,back){return`<div class="oc"><div class="h"><b>${route(o)} <span class="muted num">(${esc(o.km)} كم)</span></b><b class="num" style="color:var(--orD)">لك ${fmt(o.driverPay)}</b></div>${back?`<span class="pill" style="background:#0f6b6322;color:var(--tl)">في طريق رجوعك</span> `:""}<div class="muted">${esc(o.date)} ${o.flex?"(مرن خلال اليوم)":"الساعة "+esc(o.time)}${o.helpers?` · ${esc(o.helpers)} عمال`:""}${o.weight?` · ${esc(o.weight)} كجم`:""}${o.cod?` · تحصيل ${fmt(o.cod)} تحويل بس`:""}</div>${o.desc?`<div>${esc(o.desc)}</div>`:""}${showCust?`<div>التاجر: <b>${esc(o.name)}</b>${o.recName?` · المستلم: <b>${esc(o.recName)}</b>`:""}</div>${coords(o.fl)?`<div class="muted">لوكيشن التحميل: ${esc(coords(o.fl).join(", "))}</div>`:""}${coords(o.tl)?`<div class="muted">لوكيشن التسليم: ${esc(coords(o.tl).join(", "))}</div>`:""}`:""}<div class="acts">${acts}</div></div>`}
+$("#drv").addEventListener("change",async e=>{const r=e.target.closest("[data-reg]");if(r&&r.files[0]){try{regPh[r.dataset.reg]=await shrink(r.files[0]);r.parentElement.firstChild.textContent="✓ اتصورت"}catch(_){toast("الصورة مش واضحة")}return}
+ const i=e.target.closest("[data-up]");if(!i||!i.files||!i.files[0])return;const o=S.orders.find(x=>x.id===i.dataset.id);if(!o)return;toast("جاري رفع الصورة…");let u;try{u=await shrink(i.files[0])}catch(_){toast("الصورة مش واضحة، جرب تاني");return}
+ if(i.dataset.up==="load")await put("orders",o.id,{...o,status:"onway",loadPhoto:u,loaded:Date.now()});else await put("orders",o.id,{...o,status:"paycheck",payShot:u,payRejected:false});toast("الصورة اتبعتت ✓");renderDriver()});
+$("#drv").addEventListener("click",e=>{const g=s=>e.target.closest(s),find=id=>S.orders.find(o=>o.id===id),D=S.drivers.find(d=>d.id===me());if(!D)return;let b;
+ if(b=g("[data-acc]")){const o=find(b.dataset.acc),s=dStats(D.id);if(o&&o.status==="new"&&!(o.cod>P().codCap&&s.trips<10)&&s.debt<=P().debtCap)put("orders",o.id,{...o,status:"accepted",driverId:D.id,accepted:Date.now()})}
+ else if(b=g("[data-offer]")){const o=find(b.dataset.offer),v=+$("#of-"+CSS.escape(b.dataset.offer)).value;if(o&&v>0)put("orders",o.id,{...o,offers:{...(o.offers||{}),[D.id]:{price:Math.round(v),at:Date.now()}}})}
+ else if(b=g("[data-st]")){const o=find(b.dataset.id);if(o)put("orders",o.id,{...o,status:b.dataset.st})}
+ else if(b=g("[data-fin]")){const o=find(b.dataset.fin),v=$("#otp-"+CSS.escape(b.dataset.fin)).value.trim();if(!o)return;if(o.cod>0&&o.status!=="payok")return;if(v!==o.otp){toast("كود التسليم غلط");return}put("orders",o.id,{...o,status:"done",delivered:Date.now()})}
+ else if(b=g("[data-rm]")){const o=find(b.dataset.rm);if(o)put("orders",o.id,{...o,rateMerchant:+b.dataset.n})}});
+
+/* ---------- admin ---------- */
+function renderAdmin(){const p=P(),today=localDate(new Date()),O=[...S.orders].sort((a,b)=>b.created-a.created),done=O.filter(o=>o.status==="done");
+ const debts=S.drivers.reduce((s,d)=>s+dStats(d.id).debt,0),pend=S.drivers.filter(d=>d.verified==="pending").length;
+ const k=[["طلبات النهاردة",O.filter(o=>localDate(new Date(o.created))===today).length],["مستنية سواق",O.filter(o=>o.status==="new").length],["سواقين متاحين",S.drivers.filter(d=>d.available&&d.verified==="ok").length+" من "+S.drivers.length],["مستنيين موافقة",pend],["مبيعات المسلّم",fmt(done.reduce((s,o)=>s+o.price,0))],["عمولة شحنة",fmt(done.reduce((s,o)=>s+(o.fee||0),0))],["عمولات لسه متحصلتش",fmt(debts)]];
+ const M={};O.forEach(o=>{const m=M[o.phone]=M[o.phone]||{name:o.name,n:0,fare:0,cod:0,cf:0,r:[]};m.n++;if(o.status==="done"){m.fare+=o.price;m.cod+=o.cod||0}m.cf+=o.cancelFee||0;if(o.rateMerchant)m.r.push(o.rateMerchant)});
+ $("#adm").innerHTML=`<h1 style="font-size:clamp(24px,4vw,36px)">لوحة تحكم شحنة</h1><div class="kpis">${k.map(x=>`<div class="kpi"><span class="muted">${x[0]}</span><b class="num">${esc(x[1])}</b></div>`).join("")}</div>
+ <h2 style="font-size:20px">السواقين والعربيات</h2>${S.drivers.length?`<table class="stack"><thead><tr><th>السواق</th><th>العربية</th><th>المكان</th><th>التقييم</th><th>رحلات</th><th>عمولة عليه</th><th>التوثيق</th><th>إجراء</th></tr></thead><tbody>${S.drivers.map(d=>{const s=dStats(d.id),id=esc(d.id);return`<tr><td>${esc(d.name)}<br><span class="muted num">${esc(d.phone)}</span></td><td>${esc(vName(d.vehicle))}<br><span class="muted">${esc(d.plate)}</span></td><td>${esc(d.area)}${d.available?" ●":""}</td><td>${stars(s.rate)}</td><td class="num">${s.trips}</td><td class="num">${fmt(s.debt)}</td><td>${d.verified==="ok"?"موثّق ✓":d.verified==="blocked"?"موقوف":"مستني مراجعة"}${(d.licPhoto||d.carPhoto)?`<details><summary>الصور</summary>${img(d.licPhoto)}${img(d.carPhoto)}</details>`:""}</td><td><div class="acts" style="margin:0">${d.verified!=="ok"?`<button class="btn t s" data-ver="ok" data-id="${id}">وافق</button>`:`<button class="btn g s" data-ver="blocked" data-id="${id}">أوقف</button>`}${s.debt?`<button class="btn s" data-paid="${id}">سدد ${fmt(s.debt)}</button>`:""}</div></td></tr>`}).join("")}</tbody></table>`:`<p class="muted">لسه مفيش سواقين مسجلين.</p>`}
+ <h2 style="font-size:20px;margin-top:26px">كل الطلبات</h2>${O.length?`<table class="stack"><thead><tr><th>الطلب</th><th>المشوار</th><th>العربية</th><th>المعاد</th><th>التاجر</th><th>السواق</th><th>السعر</th><th>التحصيل</th><th>الحالة</th></tr></thead><tbody>${O.map(o=>{const d=S.drivers.find(x=>x.id===o.driverId);return`<tr><td>${esc(o.id)}${o.group?`<br><span class="muted">متكرر</span>`:""}</td><td>${route(o)}</td><td>${esc(vName(o.vehicle))}</td><td class="num">${esc(o.date)} ${o.flex?"مرن":esc(o.time)}</td><td>${esc(o.name)}<br><span class="muted">${esc(o.phone)}</span></td><td>${d?esc(d.name):"—"}</td><td class="num">${fmt(o.price)}</td><td class="num">${o.cod?fmt(o.cod)+(o.payConfirmed?" ✓":""):"—"}</td><td><select data-ost="${esc(o.id)}" style="min-height:38px;padding:4px 8px">${Object.keys(ST).map(s=>`<option value="${s}" ${s===o.status?"selected":""}>${ST[s][0]}</option>`).join("")}</select></td></tr>`}).join("")}</tbody></table>`:`<p class="muted">لسه مفيش طلبات.</p>`}
+ <h2 style="font-size:20px;margin-top:26px">حسابات التجار (للفاتورة الشهرية)</h2>${Object.keys(M).length?`<table class="stack"><thead><tr><th>التاجر</th><th>الموبايل</th><th>طلبات</th><th>نقل مسلّم</th><th>تحصيل اتسلم</th><th>رسوم إلغاء</th><th>تقييم السواقين له</th></tr></thead><tbody>${Object.entries(M).map(([ph,m])=>`<tr><td>${esc(m.name)}</td><td class="num">${esc(ph)}</td><td class="num">${m.n}</td><td class="num">${fmt(m.fare)}</td><td class="num">${fmt(m.cod)}</td><td class="num">${fmt(m.cf)}</td><td>${stars(m.r.length?m.r.reduce((a,b)=>a+b,0)/m.r.length:0)}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">مفيش تجار لسه.</p>`}
+ <h2 style="font-size:20px;margin-top:26px">التسعير والقواعد</h2><p class="muted">الأرقام دي تقديرية للتجربة، عدّلها حسب السوق.</p>
+ <form id="pf" class="card"><table><thead><tr><th>العربية</th><th>فتح الطلب (ج)</th><th>سعر الكيلو (ج)</th></tr></thead><tbody>${VEH.map(v=>`<tr><td>${v.n}</td><td><input type="number" min="0" name="${v.k}.base" value="${p[v.k].base}"></td><td><input type="number" min="0" step="0.5" name="${v.k}.km" value="${p[v.k].km}"></td></tr>`).join("")}</tbody></table>
+ <div class="f" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${[["helper","العامل الواحد (ج)"],["stopFee","نقطة تسليم إضافية (ج)"],["night","زيادة الليل 10م–7ص (%)"],["flexDisc","خصم المعاد المرن (%)"],["commission","عمولة شحنة (%)"],["cancelFee","رسوم الإلغاء بعد القبول (ج)"],["codCap","أقصى تحصيل لسواق جديد (ج)"],["debtCap","أقصى عمولة متأخرة على السواق (ج)"]].map(([n,l])=>`<div><label>${l}</label><input type="number" min="0" name="${n}" value="${p[n]}"></div>`).join("")}</div>
+ <button class="btn" style="margin-top:12px">احفظ</button></form>`;
+ $("#pf").onsubmit=e=>{e.preventDefault();const n=JSON.parse(JSON.stringify(P()));new FormData(e.target).forEach((v,k)=>{const [a,b]=k.split(".");if(b)n[a][b]=+v;else n[a]=+v});put("settings","pricing",n);toast("اتحفظ ✓")}}
+$("#adm").addEventListener("change",e=>{const s=e.target.closest("[data-ost]");if(s){const o=S.orders.find(x=>x.id===s.dataset.ost);if(o)put("orders",o.id,{...o,status:s.value})}});
+$("#adm").addEventListener("click",e=>{let b=e.target.closest("[data-ver]");if(b){const d=S.drivers.find(x=>x.id===b.dataset.id);if(d)put("drivers",d.id,{...d,verified:b.dataset.ver,available:b.dataset.ver==="ok"&&d.available})}
+ b=e.target.closest("[data-paid]");if(b){const d=S.drivers.find(x=>x.id===b.dataset.paid);if(d)put("drivers",d.id,{...d,paid:(d.paid||0)+dStats(d.id).debt})}});
+
+/* ---------- tabs & data ---------- */
+const tabs=["order","track","driver","admin"];
+function show(t){if(!tabs.includes(t))t="order";tabs.forEach(x=>{$("#t-"+x).hidden=x!==t;document.querySelector(`[data-t=${x}]`).setAttribute("aria-selected",x===t)})}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){location.hash=b.dataset.t;show(b.dataset.t)}});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+const typing=sec=>{const a=document.activeElement;return $(sec).contains(a)&&a.matches("input,textarea,select")};
+function renderAll(){renderQuote();if(!typing("#t-track"))renderTrack();if(!typing("#t-driver"))renderDriver();if(!typing("#t-admin"))renderAdmin()}
+loadLocal();
+function attach(d){db=d;let got=false;const tm=setTimeout(()=>{if(!got)toast("الاتصال بطيء…")},10000);
+ const ok=()=>{got=true;clearTimeout(tm);toast("متصل ● البيانات مشتركة")};
+ db.collection("orders").onSnapshot(s=>{S.orders=s.docs.map(x=>({...x.data(),id:x.id}));ok();renderAll()},()=>toast("مشكلة في تحميل الطلبات"));
+ db.collection("drivers").onSnapshot(s=>{S.drivers=s.docs.map(x=>({...x.data(),id:x.id}));ok();renderAll()},()=>{});
+ db.doc("settings/pricing").onSnapshot(s=>{S.pricing=s.exists?s.data():null;renderAll()},()=>{})}
+try{if(window.firebase&&window.FB_CONFIG&&FB_CONFIG.apiKey){firebase.initializeApp(FB_CONFIG);attach(firebase.firestore())}else toast("وضع تجريبي: البيانات على الجهاز ده بس")}catch(e){toast("وضع تجريبي: البيانات على الجهاز ده بس")}
+}
+</script>
+</body>
+</html>
