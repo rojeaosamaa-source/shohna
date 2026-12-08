@@ -51,12 +51,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;b
     <svg width="58" height="40" viewBox="0 0 58 40" aria-hidden="true"><rect x="2" y="6" width="32" height="22" rx="3" fill="#fff"/><path d="M34 12h11l8 9v7H34z" fill="#ffe2d1"/><path d="M38 14h6l5 6H38z" fill="#ff6a1a" opacity=".55"/><circle cx="13" cy="31" r="5" fill="#15181c"/><circle cx="13" cy="31" r="2" fill="#fff"/><circle cx="44" cy="31" r="5" fill="#15181c"/><circle cx="44" cy="31" r="2" fill="#fff"/><path d="M6 12h22M6 17h16" stroke="#ff6a1a" stroke-width="2.5" stroke-linecap="round"/></svg>
     <div><b>شحنة</b><small>عربيتك لنقل البضاعة في دقيقة</small></div>
   </div>
-  <span id="mode">جاري التحميل…</span>
+  <span id="mode">جاري التحميل…</span><button id="chg" class="btn g s" style="color:#fff;border-color:rgba(255,255,255,.5)" hidden>تغيير (تاجر / سواق)</button>
   <nav class="tabs" role="tablist">
     <button role="tab" data-t="order" aria-selected="true">اطلب عربية</button>
     <button role="tab" data-t="track" aria-selected="false">طلباتي (التاجر)</button>
     <button role="tab" data-t="driver" aria-selected="false">السواقين</button>
-    <button role="tab" data-t="admin" aria-selected="false">لوحة التحكم</button>
   </nav>
 </div></header>
 
@@ -93,6 +92,12 @@ label.btn{display:inline-flex;align-items:center;margin:0;color:#fff;font-size:1
 details summary{cursor:pointer;color:var(--tl);font-size:13px}
 </style>
 <main>
+<style>.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}.roles button{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:26px 20px;text-align:start;cursor:pointer;min-height:120px}.roles button:hover,.roles button:focus-visible{border-color:var(--or)}.roles b{display:block;font-size:24px;margin-bottom:4px}.roles span{color:var(--mut)}</style>
+<section id="t-home" class="band"><div class="wrap">
+  <h1 style="font-size:clamp(28px,5vw,44px)">أهلاً بيك في شحنة</h1>
+  <p class="muted" style="font-size:17px;margin-top:6px">قبل ما تبدأ، إنت مين؟</p>
+  <div class="roles"><button data-role="m"><b>أنا تاجر</b><span>عندي بضاعة وعايز عربية تنقلها. احجز واعرف السعر وتابع طلباتك.</span></button><button data-role="d"><b>أنا سواق</b><span>عندي عربية نقل وعايز أشتغل. سجّل عربيتك واستقبل الطلبات القريبة منك.</span></button></div>
+</div></section>
 <section id="t-order" class="band"><div class="wrap">
   <h1 style="font-size:clamp(26px,4vw,40px)">اطلب عربية نقل واعرف سعرها قبل ما تحجز</h1>
   <p class="muted" style="margin:6px 0 18px">اختار التحميل منين والتسليم فين ونوع العربية والمعاد، والسعر المقترح هيظهرلك على طول. السواقين ممكن كمان يبعتولك عروض أسعار.</p>
@@ -154,6 +159,7 @@ details summary{cursor:pointer;color:var(--tl);font-size:13px}
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -255,12 +261,12 @@ const me=()=>ls("shohna-me");
 let regPh={};
 function renderDriver(){const D=S.drivers.find(d=>d.id===me()),el=$("#drv");
  if(!D){el.innerHTML=`<h1 style="font-size:clamp(24px,4vw,36px)">سجّل عربيتك واستقبل طلبات نقل</h1><p class="muted" style="margin:6px 0 16px">بعد ما الإدارة تراجع الرخصة وصور العربية، هتبدأ تشوف الطلبات اللي تناسبك.</p>
- <div class="grid2"><form id="df" class="f card"><div><label for="d-name">الاسم</label><input id="d-name" required></div><div><label for="d-phone">الموبايل</label><input id="d-phone" type="tel" required pattern="01[0-9]{9}" placeholder="01xxxxxxxxx"></div><div><label for="d-veh">نوع العربية</label><select id="d-veh">${VEH.map(v=>`<option value="${v.k}">${v.n}</option>`).join("")}</select></div><div><label for="d-plate">رقم اللوحة</label><input id="d-plate" required placeholder="أ ب ج 1234"></div><div class="w"><label for="d-area">إنت فين دلوقتي؟</label><select id="d-area">${opts}</select></div>
+ <div class="grid2"><form id="df" class="f card"><div><label for="d-name">الاسم</label><input id="d-name" required></div><div><label for="d-phone">الموبايل</label><input id="d-phone" type="tel" required pattern="01[0-9]{9}" placeholder="01xxxxxxxxx"></div><div><label for="d-veh">نوع العربية</label><select id="d-veh">${VEH.map(v=>`<option value="${v.k}">${v.n}</option>`).join("")}</select></div><div><label for="d-plate">رقم اللوحة</label><input id="d-plate" required placeholder="أ ب ج 1234"></div><div><label for="d-area">إنت فين دلوقتي؟</label><select id="d-area">${opts}</select></div><div><label for="d-pin">رقم سري من 4 أرقام</label><input id="d-pin" type="password" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4" placeholder="••••"></div>
  <div><label>صورة الرخصة</label><label class="btn g s" style="color:var(--ink)">${regPh.lic?"✓ اتصورت":"ارفع الصورة"}<input type="file" accept="image/*" hidden data-reg="lic"></label></div><div><label>صورة العربية</label><label class="btn g s" style="color:var(--ink)">${regPh.car?"✓ اتصورت":"ارفع الصورة"}<input type="file" accept="image/*" hidden data-reg="car"></label></div>
  <div class="w"><button class="btn" style="width:100%">ابعت طلب التسجيل</button><div id="d-err"></div></div></form>
- <div class="card"><h3 style="font-size:17px">مسجل قبل كده؟</h3><label for="d-pick" style="margin-top:8px">اختار اسمك</label><select id="d-pick"><option value="">—</option>${S.drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.phone)}</option>`).join("")}</select></div></div>`;
- $("#df").addEventListener("submit",async e=>{e.preventDefault();if(!regPh.lic||!regPh.car){$("#d-err").innerHTML=`<p style="color:var(--bad)">لازم ترفع صورة الرخصة وصورة العربية.</p>`;return}const id="DR-"+Date.now().toString(36).toUpperCase().slice(-6);const d={id,name:$("#d-name").value.trim(),phone:$("#d-phone").value.trim(),vehicle:$("#d-veh").value,plate:$("#d-plate").value.trim(),area:$("#d-area").value,available:true,verified:"pending",licPhoto:regPh.lic,carPhoto:regPh.car,paid:0,joined:Date.now()};regPh={};ls("shohna-me",id);await put("drivers",id,d);renderDriver()});
- $("#d-pick").addEventListener("change",e=>{if(e.target.value){ls("shohna-me",e.target.value);renderDriver()}});return}
+ <form id="dl" class="card"><h3 style="font-size:17px">مسجل قبل كده؟ ادخل</h3><label for="dl-phone" style="margin-top:8px">الموبايل</label><input id="dl-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label for="dl-pin" style="margin-top:8px">الرقم السري</label><input id="dl-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button class="btn t" style="width:100%;margin-top:10px">دخول</button><div id="dl-err"></div></form></div>`;
+ $("#df").addEventListener("submit",async e=>{e.preventDefault();if(S.drivers.some(x=>x.phone===$("#d-phone").value.trim())){$("#d-err").innerHTML=`<p style="color:var(--bad)">الرقم ده متسجل قبل كده، ادخل من "مسجل قبل كده".</p>`;return}if(!regPh.lic||!regPh.car){$("#d-err").innerHTML=`<p style="color:var(--bad)">لازم ترفع صورة الرخصة وصورة العربية.</p>`;return}const id="DR-"+Date.now().toString(36).toUpperCase().slice(-6);const d={id,name:$("#d-name").value.trim(),phone:$("#d-phone").value.trim(),vehicle:$("#d-veh").value,plate:$("#d-plate").value.trim(),area:$("#d-area").value,available:true,verified:"pending",licPhoto:regPh.lic,carPhoto:regPh.car,paid:0,pinH:hashPin($("#d-pin").value),joined:Date.now()};regPh={};ls("shohna-me",id);await put("drivers",id,d);renderDriver()});
+ $("#dl").addEventListener("submit",e=>{e.preventDefault();const d=S.drivers.find(x=>x.phone===$("#dl-phone").value.trim()&&x.pinH&&x.pinH===hashPin($("#dl-pin").value));if(d){ls("shohna-me",d.id);renderDriver()}else $("#dl-err").innerHTML=`<p style="color:var(--bad)">الموبايل أو الرقم السري غلط.</p>`});return}
  const out=`<button class="btn g s" id="d-out">خروج</button>`;
  if(D.verified!=="ok"){el.innerHTML=`<div class="card"><h2 style="font-size:22px">${esc(D.name)}</h2><div class="${D.verified==="blocked"?"warn":"okb"}">${D.verified==="blocked"?"حسابك موقوف. كلّم إدارة شحنة.":"طلبك وصل ✓ حسابك تحت المراجعة، وهتبدأ تشوف الطلبات أول ما الإدارة توافق."}</div><div class="acts">${out}</div></div>`;$("#d-out").onclick=()=>{ls("shohna-me",null);renderDriver()};return}
  const s=dStats(D.id),p=P(),locked=s.debt>p.debtCap,dPt=aPt(D.area);
@@ -298,11 +304,16 @@ $("#drv").addEventListener("click",e=>{const g=s=>e.target.closest(s),find=id=>S
  else if(b=g("[data-rm]")){const o=find(b.dataset.rm);if(o)put("orders",o.id,{...o,rateMerchant:+b.dataset.n})}});
 
 /* ---------- admin ---------- */
-function renderAdmin(){const p=P(),today=localDate(new Date()),O=[...S.orders].sort((a,b)=>b.created-a.created),done=O.filter(o=>o.status==="done");
+const ADMINS=["rojeaosamaa@gmail.com"];let adminUser=null;
+const isAdmin=()=>!!(adminUser&&ADMINS.includes((adminUser.email||"").toLowerCase()));
+function renderAdmin(){if(!isAdmin()){$("#adm").innerHTML=`<div class="card" style="max-width:460px;margin:30px auto;text-align:center"><h1 style="font-size:26px">دخول الإدارة</h1><p class="muted">الصفحة دي لصاحب شحنة بس.</p>${adminUser?`<p style="color:var(--bad)">الحساب ${esc(adminUser.email)} مش مسموحله.</p><button class="btn g" id="a-out">خروج</button>`:window.firebase&&firebase.apps&&firebase.apps.length?`<button class="btn" id="a-in" style="width:100%">الدخول بحساب جوجل</button>`:`<p class="muted">الإدارة بتشتغل بعد ربط الموقع بـ Firebase.</p>`}<div id="a-err" class="muted"></div></div>`;return}
+ renderAdminFull()}
+$("#adm").addEventListener("click",async e=>{if(e.target.id==="a-in"){try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(err){$("#a-err").textContent="الدخول ماتمش: "+(err&&err.code||"")}}if(e.target.id==="a-out"||e.target.id==="a-out2")firebase.auth().signOut()});
+function renderAdminFull(){const p=P(),today=localDate(new Date()),O=[...S.orders].sort((a,b)=>b.created-a.created),done=O.filter(o=>o.status==="done");
  const debts=S.drivers.reduce((s,d)=>s+dStats(d.id).debt,0),pend=S.drivers.filter(d=>d.verified==="pending").length;
  const k=[["طلبات النهاردة",O.filter(o=>localDate(new Date(o.created))===today).length],["مستنية سواق",O.filter(o=>o.status==="new").length],["سواقين متاحين",S.drivers.filter(d=>d.available&&d.verified==="ok").length+" من "+S.drivers.length],["مستنيين موافقة",pend],["مبيعات المسلّم",fmt(done.reduce((s,o)=>s+o.price,0))],["عمولة شحنة",fmt(done.reduce((s,o)=>s+(o.fee||0),0))],["عمولات لسه متحصلتش",fmt(debts)]];
  const M={};O.forEach(o=>{const m=M[o.phone]=M[o.phone]||{name:o.name,n:0,fare:0,cod:0,cf:0,r:[]};m.n++;if(o.status==="done"){m.fare+=o.price;m.cod+=o.cod||0}m.cf+=o.cancelFee||0;if(o.rateMerchant)m.r.push(o.rateMerchant)});
- $("#adm").innerHTML=`<h1 style="font-size:clamp(24px,4vw,36px)">لوحة تحكم شحنة</h1><div class="kpis">${k.map(x=>`<div class="kpi"><span class="muted">${x[0]}</span><b class="num">${esc(x[1])}</b></div>`).join("")}</div>
+ $("#adm").innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h1 style="font-size:clamp(24px,4vw,36px)">لوحة تحكم شحنة</h1><button class="btn g s" id="a-out2">خروج ${esc(adminUser.email)}</button></div><div class="kpis">${k.map(x=>`<div class="kpi"><span class="muted">${x[0]}</span><b class="num">${esc(x[1])}</b></div>`).join("")}</div>
  <h2 style="font-size:20px">السواقين والعربيات</h2>${S.drivers.length?`<table class="stack"><thead><tr><th>السواق</th><th>العربية</th><th>المكان</th><th>التقييم</th><th>رحلات</th><th>عمولة عليه</th><th>التوثيق</th><th>إجراء</th></tr></thead><tbody>${S.drivers.map(d=>{const s=dStats(d.id),id=esc(d.id);return`<tr><td>${esc(d.name)}<br><span class="muted num">${esc(d.phone)}</span></td><td>${esc(vName(d.vehicle))}<br><span class="muted">${esc(d.plate)}</span></td><td>${esc(d.area)}${d.available?" ●":""}</td><td>${stars(s.rate)}</td><td class="num">${s.trips}</td><td class="num">${fmt(s.debt)}</td><td>${d.verified==="ok"?"موثّق ✓":d.verified==="blocked"?"موقوف":"مستني مراجعة"}${(d.licPhoto||d.carPhoto)?`<details><summary>الصور</summary>${img(d.licPhoto)}${img(d.carPhoto)}</details>`:""}</td><td><div class="acts" style="margin:0">${d.verified!=="ok"?`<button class="btn t s" data-ver="ok" data-id="${id}">وافق</button>`:`<button class="btn g s" data-ver="blocked" data-id="${id}">أوقف</button>`}${s.debt?`<button class="btn s" data-paid="${id}">سدد ${fmt(s.debt)}</button>`:""}</div></td></tr>`}).join("")}</tbody></table>`:`<p class="muted">لسه مفيش سواقين مسجلين.</p>`}
  <h2 style="font-size:20px;margin-top:26px">كل الطلبات</h2>${O.length?`<table class="stack"><thead><tr><th>الطلب</th><th>المشوار</th><th>العربية</th><th>المعاد</th><th>التاجر</th><th>السواق</th><th>السعر</th><th>التحصيل</th><th>الحالة</th></tr></thead><tbody>${O.map(o=>{const d=S.drivers.find(x=>x.id===o.driverId);return`<tr><td>${esc(o.id)}${o.group?`<br><span class="muted">متكرر</span>`:""}</td><td>${route(o)}</td><td>${esc(vName(o.vehicle))}</td><td class="num">${esc(o.date)} ${o.flex?"مرن":esc(o.time)}</td><td>${esc(o.name)}<br><span class="muted">${esc(o.phone)}</span></td><td>${d?esc(d.name):"—"}</td><td class="num">${fmt(o.price)}</td><td class="num">${o.cod?fmt(o.cod)+(o.payConfirmed?" ✓":""):"—"}</td><td><select data-ost="${esc(o.id)}" style="min-height:38px;padding:4px 8px">${Object.keys(ST).map(s=>`<option value="${s}" ${s===o.status?"selected":""}>${ST[s][0]}</option>`).join("")}</select></td></tr>`}).join("")}</tbody></table>`:`<p class="muted">لسه مفيش طلبات.</p>`}
  <h2 style="font-size:20px;margin-top:26px">حسابات التجار (للفاتورة الشهرية)</h2>${Object.keys(M).length?`<table class="stack"><thead><tr><th>التاجر</th><th>الموبايل</th><th>طلبات</th><th>نقل مسلّم</th><th>تحصيل اتسلم</th><th>رسوم إلغاء</th><th>تقييم السواقين له</th></tr></thead><tbody>${Object.entries(M).map(([ph,m])=>`<tr><td>${esc(m.name)}</td><td class="num">${esc(ph)}</td><td class="num">${m.n}</td><td class="num">${fmt(m.fare)}</td><td class="num">${fmt(m.cod)}</td><td class="num">${fmt(m.cf)}</td><td>${stars(m.r.length?m.r.reduce((a,b)=>a+b,0)/m.r.length:0)}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">مفيش تجار لسه.</p>`}
@@ -311,13 +322,16 @@ function renderAdmin(){const p=P(),today=localDate(new Date()),O=[...S.orders].s
  <div class="f" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${[["helper","العامل الواحد (ج)"],["stopFee","نقطة تسليم إضافية (ج)"],["night","زيادة الليل 10م–7ص (%)"],["flexDisc","خصم المعاد المرن (%)"],["commission","عمولة شحنة (%)"],["cancelFee","رسوم الإلغاء بعد القبول (ج)"],["codCap","أقصى تحصيل لسواق جديد (ج)"],["debtCap","أقصى عمولة متأخرة على السواق (ج)"]].map(([n,l])=>`<div><label>${l}</label><input type="number" min="0" name="${n}" value="${p[n]}"></div>`).join("")}</div>
  <button class="btn" style="margin-top:12px">احفظ</button></form>`;
  $("#pf").onsubmit=e=>{e.preventDefault();const n=JSON.parse(JSON.stringify(P()));new FormData(e.target).forEach((v,k)=>{const [a,b]=k.split(".");if(b)n[a][b]=+v;else n[a]=+v});put("settings","pricing",n);toast("اتحفظ ✓")}}
-$("#adm").addEventListener("change",e=>{const s=e.target.closest("[data-ost]");if(s){const o=S.orders.find(x=>x.id===s.dataset.ost);if(o)put("orders",o.id,{...o,status:s.value})}});
-$("#adm").addEventListener("click",e=>{let b=e.target.closest("[data-ver]");if(b){const d=S.drivers.find(x=>x.id===b.dataset.id);if(d)put("drivers",d.id,{...d,verified:b.dataset.ver,available:b.dataset.ver==="ok"&&d.available})}
+$("#adm").addEventListener("change",e=>{if(!isAdmin())return;const s=e.target.closest("[data-ost]");if(s){const o=S.orders.find(x=>x.id===s.dataset.ost);if(o)put("orders",o.id,{...o,status:s.value})}});
+$("#adm").addEventListener("click",e=>{if(!isAdmin())return;let b=e.target.closest("[data-ver]");if(b){const d=S.drivers.find(x=>x.id===b.dataset.id);if(d)put("drivers",d.id,{...d,verified:b.dataset.ver,available:b.dataset.ver==="ok"&&d.available})}
  b=e.target.closest("[data-paid]");if(b){const d=S.drivers.find(x=>x.id===b.dataset.paid);if(d)put("drivers",d.id,{...d,paid:(d.paid||0)+dStats(d.id).debt})}});
 
 /* ---------- tabs & data ---------- */
-const tabs=["order","track","driver","admin"];
-function show(t){if(!tabs.includes(t))t="order";tabs.forEach(x=>{$("#t-"+x).hidden=x!==t;document.querySelector(`[data-t=${x}]`).setAttribute("aria-selected",x===t)})}
+const tabs=["home","order","track","driver","admin"],ROLE={m:["order","track"],d:["driver"]};
+function show(t){const r=ls("shohna-role"),ok=ROLE[r]||[];if(t!=="admin"&&!ok.includes(t))t=ok[0]||"home";
+ tabs.forEach(x=>{$("#t-"+x).hidden=x!==t});document.querySelectorAll("[data-t]").forEach(b=>{b.hidden=!ok.includes(b.dataset.t);b.setAttribute("aria-selected",b.dataset.t===t)});$(".tabs").hidden=t==="admin"||!ok.length;$("#chg").hidden=!r||t==="admin"}
+document.querySelector(".roles").addEventListener("click",e=>{const b=e.target.closest("[data-role]");if(b){ls("shohna-role",b.dataset.role);const t=ROLE[b.dataset.role][0];location.hash=t;show(t)}});
+$("#chg").addEventListener("click",()=>{ls("shohna-role",null);location.hash="";show("home")});
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){location.hash=b.dataset.t;show(b.dataset.t)}});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 const typing=sec=>{const a=document.activeElement;return $(sec).contains(a)&&a.matches("input,textarea,select")};
@@ -328,7 +342,7 @@ function attach(d){db=d;let got=false;const tm=setTimeout(()=>{if(!got)toast("ا
  db.collection("orders").onSnapshot(s=>{S.orders=s.docs.map(x=>({...x.data(),id:x.id}));ok();renderAll()},()=>toast("مشكلة في تحميل الطلبات"));
  db.collection("drivers").onSnapshot(s=>{S.drivers=s.docs.map(x=>({...x.data(),id:x.id}));ok();renderAll()},()=>{});
  db.doc("settings/pricing").onSnapshot(s=>{S.pricing=s.exists?s.data():null;renderAll()},()=>{})}
-try{if(window.firebase&&window.FB_CONFIG&&FB_CONFIG.apiKey){firebase.initializeApp(FB_CONFIG);attach(firebase.firestore())}else toast("وضع تجريبي: البيانات على الجهاز ده بس")}catch(e){toast("وضع تجريبي: البيانات على الجهاز ده بس")}
+try{if(window.firebase&&window.FB_CONFIG&&FB_CONFIG.apiKey){firebase.initializeApp(FB_CONFIG);attach(firebase.firestore());if(firebase.auth)firebase.auth().onAuthStateChanged(u=>{adminUser=u;renderAdmin()})}else toast("وضع تجريبي: البيانات على الجهاز ده بس")}catch(e){toast("وضع تجريبي: البيانات على الجهاز ده بس")}
 }
 </script>
 </body>
