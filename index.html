@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شحنة - اطلب عربية نقل</title>
 <meta name="claude:search" content="منصة شحنة لحجز عربيات نقل البضائع زي أوبر: التاجر يختار التحميل والتسليم ونقط إضافية ونوع العربية والمعاد ويشوف السعر وعروض السواقين، والتحصيل بالتحويل مع تأكيد التاجر وكود تسليم. السواق يسجل ويتوثق ويقبل أو يعرض سعر. لوحة تحكم فيها الطلبات والسواقين والعمولات وحسابات التجار والتسعير.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6a1a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شحنة">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -96,6 +102,7 @@ details summary{cursor:pointer;color:var(--tl);font-size:13px}
 <section id="t-home" class="band"><div class="wrap">
   <h1 style="font-size:clamp(28px,5vw,44px)">أهلاً بيك في شحنة</h1>
   <p class="muted" style="font-size:17px;margin-top:6px">قبل ما تبدأ، إنت مين؟</p>
+  <div id="inst" class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px" hidden><img src="icon-192.png" alt="" width="48" height="48" style="border-radius:12px"><div style="flex:1 1 200px"><b>نزّل تطبيق شحنة على موبايلك</b><div class="muted" id="inst-t">يفتح بأيقونة على الشاشة الرئيسية زي أي تطبيق.</div></div><button class="btn" id="inst-b">نزّل التطبيق</button></div>
   <div class="roles"><button data-role="m"><b>أنا تاجر</b><span>عندي بضاعة وعايز عربية تنقلها. احجز واعرف السعر وتابع طلباتك.</span></button><button data-role="d"><b>أنا سواق</b><span>عندي عربية نقل وعايز أشتغل. سجّل عربيتك واستقبل الطلبات القريبة منك.</span></button></div>
 </div></section>
 <section id="t-order" class="band"><div class="wrap">
@@ -337,6 +344,14 @@ addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.ha
 const typing=sec=>{const a=document.activeElement;return $(sec).contains(a)&&a.matches("input,textarea,select")};
 function renderAll(){renderQuote();if(!typing("#t-track"))renderTrack();if(!typing("#t-driver"))renderDriver();if(!typing("#t-admin"))renderAdmin()}
 loadLocal();
+/* ---------- install app ---------- */
+{let dp=null;const box=$("#inst"),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(!standalone)box.hidden=false});
+ if(ios&&!standalone){box.hidden=false;$("#inst-t").textContent="على الآيفون: افتح الموقع من Safari، ودوس زرار المشاركة ⬆️، وبعدين «إضافة إلى الشاشة الرئيسية».";$("#inst-b").hidden=true}
+ $("#inst-b").addEventListener("click",async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;box.hidden=true});
+ addEventListener("appinstalled",()=>{box.hidden=true})}
 function attach(d){db=d;let got=false;const tm=setTimeout(()=>{if(!got)toast("الاتصال بطيء…")},10000);
  const ok=()=>{got=true;clearTimeout(tm);toast("متصل ● البيانات مشتركة")};
  db.collection("orders").onSnapshot(s=>{S.orders=s.docs.map(x=>({...x.data(),id:x.id}));ok();renderAll()},()=>toast("مشكلة في تحميل الطلبات"));
